@@ -1,0 +1,30 @@
+# Ignore Python virtual environment folders
+.env/
+venv/
+ENV/
+env/
+.venv/
+
+# Ignore environment variable files
+.env
+
+# Python cache and build files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# IDE / editor files
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# OS-specific files
+.DS_Store
+Thumbs.db
