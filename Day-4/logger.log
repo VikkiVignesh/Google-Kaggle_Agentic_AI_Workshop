@@ -1,0 +1,175 @@
+plugin_manager.py:96 INFO:Plugin 'logging_plugin' registered.
+google_llm.py:133 INFO:Sending out request, model: gemini-2.5-flash-lite, backend: GoogleLLMVariant.GEMINI_API, stream: False
+google_llm.py:139 DEBUG:
+LLM Request:
+-----------------------------------------------------------
+System Instruction:
+Your task is to find research papers and count them. 
+
+    You MUST ALWAYS follow these steps:
+    1) Find research papers on the user provided topic using the 'google_search_agent'. 
+    2) Then, pass the papers to 'count_papers' tool to count the number of papers returned.
+    3) Return both the list of research papers and the total number of papers.
+    
+
+You are an agent. Your internal name is "research_paper_finder_agent".
+-----------------------------------------------------------
+Config:
+{'tools': [{}]}
+-----------------------------------------------------------
+Contents:
+{"parts":[{"text":"Find recent papers on quantum computing"}],"role":"user"}
+-----------------------------------------------------------
+Functions:
+google_search_agent: {'request': {'type': <Type.STRING: 'STRING'>}} 
+count_papers: {'papers': {'type': <Type.STRING: 'STRING'>}} 
+-----------------------------------------------------------
+
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000002ED60B90E10>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x000002ED5F663F50> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000002ED60B925D0>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=UTF-8'), (b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 10:45:23 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=743'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+google_llm.py:186 INFO:Response received from the model.
+types.py:6324 WARNING:Warning: there are non-text parts in the response: ['function_call'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+google_llm.py:187 DEBUG:
+LLM Response:
+-----------------------------------------------------------
+Text:
+None
+-----------------------------------------------------------
+Function calls:
+name: google_search_agent, args: {'request': 'recent papers on quantum computing'}
+-----------------------------------------------------------
+Raw response:
+{"sdk_http_response":{"headers":{"content-type":"application/json; charset=UTF-8","vary":"Origin, X-Origin, Referer","content-encoding":"gzip","date":"Fri, 14 Nov 2025 10:45:23 GMT","server":"scaffolding on HTTPServer2","x-xss-protection":"0","x-frame-options":"SAMEORIGIN","x-content-type-options":"nosniff","server-timing":"gfet4t7; dur=743","alt-svc":"h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000","transfer-encoding":"chunked"}},"candidates":[{"content":{"parts":[{"function_call":{"args":{"request":"recent papers on quantum computing"},"name":"google_search_agent"}}],"role":"model"},"finish_reason":"STOP","index":0}],"model_version":"gemini-2.5-flash-lite","response_id":"QwgXabGdDJCzjuMP_ouq2A4","usage_metadata":{"candidates_token_count":21,"prompt_token_count":239,"prompt_tokens_details":[{"modality":"TEXT","token_count":239}],"total_token_count":260}}
+-----------------------------------------------------------
+
+plugin_manager.py:96 INFO:Plugin 'logging_plugin' registered.
+google_llm.py:133 INFO:Sending out request, model: gemini-2.5-flash-lite, backend: GoogleLLMVariant.GEMINI_API, stream: False
+google_llm.py:139 DEBUG:
+LLM Request:
+-----------------------------------------------------------
+System Instruction:
+Use the google_search tool to find information on the given topic. Return the raw search results.
+    If the user asks for a list of papers, then give them the list of research papers you found and not the summary.
+
+You are an agent. Your internal name is "google_search_agent". The description about you is "Searches for information using Google search".
+-----------------------------------------------------------
+Config:
+{}
+-----------------------------------------------------------
+Contents:
+{"parts":[{"text":"recent papers on quantum computing"}],"role":"user"}
+-----------------------------------------------------------
+Functions:
+
+-----------------------------------------------------------
+
+models.py:6856 INFO:AFC is enabled with max remote calls: 10.
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000002ED60A87690>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x000002ED60B0F5C0> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000002ED60A86B90>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=UTF-8'), (b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 10:45:28 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=3609'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+google_llm.py:186 INFO:Response received from the model.
+google_llm.py:187 DEBUG:
+LLM Response:
+-----------------------------------------------------------
+Text:
+A significant surge in research and development is propelling quantum computing toward practical applications, with 2024-2025 marking a pivotal period for the field. Key advancements are being made in areas such as quantum error correction, the development of more stable and high-fidelity qubits, and the exploration of novel hardware approaches.
+
+Several major technology companies, including Google, IBM, and Microsoft, have unveiled significant breakthroughs. Google's Willow quantum computing chip, for instance, has demonstrated remarkable progress in error correction and performance. Microsoft, in collaboration with Quantinuum, has also achieved substantial reductions in quantum error rates through techniques like "qubit virtualization".
+
+The focus is shifting from simply increasing the number of qubits to developing "logical qubits," which are more robust and protected from errors. This is crucial for building fault-tolerant quantum computers capable of tackling complex real-world problems.
+
+Beyond hardware, considerable research is underway in quantum software and algorithms. Recent work includes the development of algorithms like Google's "Quantum Echoes," which has demonstrated verifiable quantum advantage by solving a molecular structure problem significantly faster than classical supercomputers. Theoretical advancements are also being made, such as Google Quantum AI's new algorithm for optimization problems that are intractable for classical computers.
+
+The progress in quantum computing is not only theoretical but also commercial. The quantum technology market is experiencing substantial growth, with significant venture capital investment in startups. This expansion is driven by the potential for quantum computers to revolutionize fields such as medicine, materials science, drug discovery, and artificial intelligence. The United Nations has also designated 2025 as the International Year of Quantum Science and Technology, highlighting the growing global importance of this field.
+-----------------------------------------------------------
+Function calls:
+
+-----------------------------------------------------------
+Raw response:
+{"sdk_http_response":{"headers":{"content-type":"application/json; charset=UTF-8","vary":"Origin, X-Origin, Referer","content-encoding":"gzip","date":"Fri, 14 Nov 2025 10:45:28 GMT","server":"scaffolding on HTTPServer2","x-xss-protection":"0","x-frame-options":"SAMEORIGIN","x-content-type-options":"nosniff","server-timing":"gfet4t7; dur=3609","alt-svc":"h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000","transfer-encoding":"chunked"}},"candidates":[{"content":{"parts":[{"text":"A significant surge in research and development is propelling quantum computing toward practical applications, with 2024-2025 marking a pivotal period for the field. Key advancements are being made in areas such as quantum error correction, the development of more stable and high-fidelity qubits, and the exploration of novel hardware approaches.\n\nSeveral major technology companies, including Google, IBM, and Microsoft, have unveiled significant breakthroughs. Google's Willow quantum computing chip, for instance, has demonstrated remarkable progress in error correction and performance. Microsoft, in collaboration with Quantinuum, has also achieved substantial reductions in quantum error rates through techniques like \"qubit virtualization\".\n\nThe focus is shifting from simply increasing the number of qubits to developing \"logical qubits,\" which are more robust and protected from errors. This is crucial for building fault-tolerant quantum computers capable of tackling complex real-world problems.\n\nBeyond hardware, considerable research is underway in quantum software and algorithms. Recent work includes the development of algorithms like Google's \"Quantum Echoes,\" which has demonstrated verifiable quantum advantage by solving a molecular structure problem significantly faster than classical supercomputers. Theoretical advancements are also being made, such as Google Quantum AI's new algorithm for optimization problems that are intractable for classical computers.\n\nThe progress in quantum computing is not only theoretical but also commercial. The quantum technology market is experiencing substantial growth, with significant venture capital investment in startups. This expansion is driven by the potential for quantum computers to revolutionize fields such as medicine, materials science, drug discovery, and artificial intelligence. The United Nations has also designated 2025 as the International Year of Quantum Science and Technology, highlighting the growing global importance of this field."}],"role":"model"},"finish_reason":"STOP","grounding_metadata":{"grounding_chunks":[{"web":{"title":"medium.com","uri":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-xU7VstsqMxCXKOQIhWmq-TewhVmGtsZE5kYIwjnqLmCbY0_hd4Zh3Trw0judoCjtO9nNMrqDmZyuMstkyIuyzSvFe4F72IZ1VYbJfi0V-bGRltDABejqouW3ozAOG0JWujOlSWYugTaztjswcqShOTejie-kS820EnaI_qF2bq6kO_EQUWcQE44hjj0cWCLXb0lequZUynHatcE5dY6sljs9sCJtAo2pkS1BxDVreZD59mCXO_g="}},{"web":{"title":"techfunnel.com","uri":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmAV6ywHVKRaflUl0yuaUW8m5u_Wg27ScOf73MWGmaTLvzLMYBJ6UDfJGN-BR3kP-ARXfyHDXev9nnJ5M3fKsK0zG4_Otat5KrbbiK3Zs1t01IogvbRzzC8zbUDg2iZ0NUGBq3oe_HspqAFug9T8CF2Yujwx__we3jRcyMEs7hjBIn-ml07laYnG1cqH0_q4DQCkXBGPjaUEdu9g=="}},{"web":{"title":"thequantuminsider.com","uri":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEL8kw-xAIJb_yy8g_Hi7tSv6bExh53nDxZA61WhNjvSRbfSIBXTyuUNTv3qpevO9JXGxDkkS123IwCDKrZwzLQtUrca3nnjmbMDoKkKrS5YQ1CQbisr11-3x0EbTBcwqVJW3sRsXb1r4-3ccF6mZT9AbCJbDi_hTqW51r0OwfHe1B71ybagJFjvqCjBs5QbL2pe7DAM2hwY0CYRWlUQ-uj4sBT-HLzioAn0VZ6KOJRiwcTA8svrdQlrLFc9g8WwyBiUzI6EQ=="}},{"web":{"title":"mckinsey.com","uri":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFzNY54asG7Pwzn3nxPbljxJkBF8WS9w8lpGsLcJawDwNFR1Weue_kbJArQWa2gO0m8x7f2OeSyQx0y3xIfXflw6u2QKqofdi0tKcxYk89ZpPgExb-mUlZf3rmr8KbhfKsTDq1xBwYRWbBKjj3fKvAXmVDcCoyk-0xIGMP-w9YCrYZ7g5F7Vd5BSkAwXKAgmOMl8xe9S2VTJMSWHkudvWqQQgmc7sQvPdREzmvXZw=="}},{"web":{"title":"blog.google","uri":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHh-wLROko4mXSjk_aGN9Q69T7TZZv5dIP2ICJbp5VBWVXZlkMwVnaaiZaLijq79Q6xJLYxWMPQQcNXWQMeZZ_nHByqhxdoK49XXWFf8R2egvfLIt4aGOvHLSJJ_3V8iz8at6f6yb9msXFqGdTn1VUjC84ZlRbBouQM_hR2CWFEe-u85wR7I-iEdC2Uf7Fx82pftaz_G00="}},{"web":{"title":"www.csiro.au","uri":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGQ7JSIGb0H4NGE_p6GPp-NUPVyaYWcHTVx1WBc-rxPLLgLpRMw-fABvr-5Y7OAkQw7sujlAj1rnIUERcoDHVsxcxl77dxhfQja4vh0O7NLoF3sNmMndgS64ISr1m9RC1Ky0lXx3Je7Qhoab-hm1zCf582JExDSbwXZVScGvKBbHbz9iYABf7wLRIHeoaWr3VClHJwL_vZ5_Q0="}},{"web":{"title":"harvard.edu","uri":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFtWfhJzmFv6yIsmYZROWsMazbwlxFcq2YB3SrOqklz-mxlgUSwxPmjl590PmwYTqRl2VrMFUmg2RAKmKS1S81mRnwWSxcAtGhfaPtmlNNexjyI3BlntitBp1O2TJjtXMjTgdVoMnzM6WJkn9MruBX-HkGTvydnebq7KxB2Lk_yzn35Tw=="}},{"web":{"title":"theguardian.com","uri":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG7ftsySIuPalf5MM4NpHcODbLk7S1YiiejoNAy7u37lxq5n5PSIIul0hNMLv3TKSVjNxHRj5pM8OrMInq2kC6igKxLePDC_p300Te58bEvzuNDdWFt6E3eU5dqdsAkAp5_il9HKrKSblTu8s4hww4TS2P9DsXNGW9BPKASF1f8yjwnA58V47U38J59YqMr_gXRZd_Gsz30XKG_Q1pSVI-e1Lyvr6l9g414yxajxOYJDa5YWV5sIywpBSElawNcpZ4="}},{"web":{"title":"quantumcomputingreport.com","uri":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHo1kP8joRwjylLl8SwnqC93sELl6T6zLH6Gh9nJnyi28mokhgIpfeDVzlutAf8hqyLNdcSz9v5nogHK1KyakW3IfOP66p-IGRp3Ossm9ncl3ikk_AO7DJzWCYu7lfkowENSWQ="}},{"web":{"title":"research.google","uri":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGWfaPcDYN_9wDs9k8WZVXGlrLT9kjVgMcLuPFLsn0CiExdVTLQxAX-3Clzh7nP2GKX9Nk73T-NpkESC9iRKyP1hTqUC2bXadTcQJ5yDH29BBgMuGKyRfm_cA0Kviz9rjvwbUPAK730HlfgSFpd1LJj_q-qwEY2xgk6S16_NTIe"}},{"web":{"title":"quantumai.google","uri":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFUR2dR7Xfg1lFvf_LgogJqJkJ-KD5fWE71oGHT7FYEiZjniBYj9MzCYE065q6QI-MNfj1ev5mWAluK88wMe_yoOJRf6Dw_LkdJ38F6CyW-OAvuqTIbnOmyUnecGA=="}}],"grounding_supports":[{"grounding_chunk_indices":[0,1],"segment":{"end_index":164,"text":"A significant surge in research and development is propelling quantum computing toward practical applications, with 2024-2025 marking a pivotal period for the field"}},{"grounding_chunk_indices":[2,3,0],"segment":{"end_index":346,"start_index":166,"text":"Key advancements are being made in areas such as quantum error correction, the development of more stable and high-fidelity qubits, and the exploration of novel hardware approaches"}},{"grounding_chunk_indices":[3],"segment":{"end_index":462,"start_index":349,"text":"Several major technology companies, including Google, IBM, and Microsoft, have unveiled significant breakthroughs"}},{"grounding_chunk_indices":[3,4],"segment":{"end_index":590,"start_index":464,"text":"Google's Willow quantum computing chip, for instance, has demonstrated remarkable progress in error correction and performance"}},{"grounding_chunk_indices":[0],"segment":{"end_index":747,"start_index":592,"text":"Microsoft, in collaboration with Quantinuum, has also achieved substantial reductions in quantum error rates through techniques like \"qubit virtualization\""}},{"grounding_chunk_indices":[2,5],"segment":{"end_index":895,"start_index":750,"text":"The focus is shifting from simply increasing the number of qubits to developing \"logical qubits,\" which are more robust and protected from errors"}},{"grounding_chunk_indices":[2,6],"segment":{"end_index":1006,"start_index":897,"text":"This is crucial for building fault-tolerant quantum computers capable of tackling complex real-world problems"}},{"grounding_chunk_indices":[5],"segment":{"end_index":1094,"start_index":1009,"text":"Beyond hardware, considerable research is underway in quantum software and algorithms"}},{"grounding_chunk_indices":[4,7,8],"segment":{"end_index":1322,"start_index":1096,"text":"Recent work includes the development of algorithms like Google's \"Quantum Echoes,\" which has demonstrated verifiable quantum advantage by solving a molecular structure problem significantly faster than classical supercomputers"}},{"grounding_chunk_indices":[9,10],"segment":{"end_index":1482,"start_index":1324,"text":"Theoretical advancements are also being made, such as Google Quantum AI's new algorithm for optimization problems that are intractable for classical computers"}},{"grounding_chunk_indices":[1],"segment":{"end_index":1685,"start_index":1564,"text":"The quantum technology market is experiencing substantial growth, with significant venture capital investment in startups"}},{"grounding_chunk_indices":[2,4,1],"segment":{"end_index":1855,"start_index":1687,"text":"This expansion is driven by the potential for quantum computers to revolutionize fields such as medicine, materials science, drug discovery, and artificial intelligence"}},{"grounding_chunk_indices":[5],"segment":{"end_index":2018,"start_index":1857,"text":"The United Nations has also designated 2025 as the International Year of Quantum Science and Technology, highlighting the growing global importance of this field"}}],"search_entry_point":{"rendered_content":"<style>\n.container {\n  align-items: center;\n  border-radius: 8px;\n  display: flex;\n  font-family: Google Sans, Roboto, sans-serif;\n  font-size: 14px;\n  line-height: 20px;\n  padding: 8px 12px;\n}\n.chip {\n  display: inline-block;\n  border: solid 1px;\n  border-radius: 16px;\n  min-width: 14px;\n  padding: 5px 16px;\n  text-align: center;\n  user-select: none;\n  margin: 0 8px;\n  -webkit-tap-highlight-color: transparent;\n}\n.carousel {\n  overflow: auto;\n  scrollbar-width: none;\n  white-space: nowrap;\n  margin-right: -12px;\n}\n.headline {\n  display: flex;\n  margin-right: 4px;\n}\n.gradient-container {\n  position: relative;\n}\n.gradient {\n  position: absolute;\n  transform: translate(3px, -9px);\n  height: 36px;\n  width: 9px;\n}\n@media (prefers-color-scheme: light) {\n  .container {\n    background-color: #fafafa;\n    box-shadow: 0 0 0 1px #0000000f;\n  }\n  .headline-label {\n    color: #1f1f1f;\n  }\n  .chip {\n    background-color: #ffffff;\n    border-color: #d2d2d2;\n    color: #5e5e5e;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #f2f2f2;\n  }\n  .chip:focus {\n    background-color: #f2f2f2;\n  }\n  .chip:active {\n    background-color: #d8d8d8;\n    border-color: #b6b6b6;\n  }\n  .logo-dark {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #fafafa 15%, #fafafa00 100%);\n  }\n}\n@media (prefers-color-scheme: dark) {\n  .container {\n    background-color: #1f1f1f;\n    box-shadow: 0 0 0 1px #ffffff26;\n  }\n  .headline-label {\n    color: #fff;\n  }\n  .chip {\n    background-color: #2c2c2c;\n    border-color: #3c4043;\n    color: #fff;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #353536;\n  }\n  .chip:focus {\n    background-color: #353536;\n  }\n  .chip:active {\n    background-color: #464849;\n    border-color: #53575b;\n  }\n  .logo-light {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #1f1f1f 15%, #1f1f1f00 100%);\n  }\n}\n</style>\n<div class=\"container\">\n  <div class=\"headline\">\n    <svg class=\"logo-light\" width=\"18\" height=\"18\" viewBox=\"9 9 35 35\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M42.8622 27.0064C42.8622 25.7839 42.7525 24.6084 42.5487 23.4799H26.3109V30.1568H35.5897C35.1821 32.3041 33.9596 34.1222 32.1258 35.3448V39.6864H37.7213C40.9814 36.677 42.8622 32.2571 42.8622 27.0064V27.0064Z\" fill=\"#4285F4\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 43.8555C30.9659 43.8555 34.8687 42.3195 37.7213 39.6863L32.1258 35.3447C30.5898 36.3792 28.6306 37.0061 26.3109 37.0061C21.8282 37.0061 18.0195 33.9811 16.6559 29.906H10.9194V34.3573C13.7563 39.9841 19.5712 43.8555 26.3109 43.8555V43.8555Z\" fill=\"#34A853\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.6559 29.8904C16.3111 28.8559 16.1074 27.7588 16.1074 26.6146C16.1074 25.4704 16.3111 24.3733 16.6559 23.3388V18.8875H10.9194C9.74388 21.2072 9.06992 23.8247 9.06992 26.6146C9.06992 29.4045 9.74388 32.022 10.9194 34.3417L15.3864 30.8621L16.6559 29.8904V29.8904Z\" fill=\"#FBBC05\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 16.2386C28.85 16.2386 31.107 17.1164 32.9095 18.8091L37.8466 13.8719C34.853 11.082 30.9659 9.3736 26.3109 9.3736C19.5712 9.3736 13.7563 13.245 10.9194 18.8875L16.6559 23.3388C18.0195 19.2636 21.8282 16.2386 26.3109 16.2386V16.2386Z\" fill=\"#EA4335\"/>\n    </svg>\n    <svg class=\"logo-dark\" width=\"18\" height=\"18\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"24\" cy=\"23\" fill=\"#FFF\" r=\"22\"/>\n      <path d=\"M33.76 34.26c2.75-2.56 4.49-6.37 4.49-11.26 0-.89-.08-1.84-.29-3H24.01v5.99h8.03c-.4 2.02-1.5 3.56-3.07 4.56v.75l3.91 2.97h.88z\" fill=\"#4285F4\"/>\n      <path d=\"M15.58 25.77A8.845 8.845 0 0 0 24 31.86c1.92 0 3.62-.46 4.97-1.31l4.79 3.71C31.14 36.7 27.65 38 24 38c-5.93 0-11.01-3.4-13.45-8.36l.17-1.01 4.06-2.85h.8z\" fill=\"#34A853\"/>\n      <path d=\"M15.59 20.21a8.864 8.864 0 0 0 0 5.58l-5.03 3.86c-.98-2-1.53-4.25-1.53-6.64 0-2.39.55-4.64 1.53-6.64l1-.22 3.81 2.98.22 1.08z\" fill=\"#FBBC05\"/>\n      <path d=\"M24 14.14c2.11 0 4.02.75 5.52 1.98l4.36-4.36C31.22 9.43 27.81 8 24 8c-5.93 0-11.01 3.4-13.45 8.36l5.03 3.85A8.86 8.86 0 0 1 24 14.14z\" fill=\"#EA4335\"/>\n    </svg>\n    <div class=\"gradient-container\"><div class=\"gradient\"></div></div>\n  </div>\n  <div class=\"carousel\">\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHdFufOQ9xkNRT-7kL7bqmtyMpZBEYzEXqfJV0JZy3ZXvKrc1IG_NTmWmTUFgFZhqZR8qYrL03_rmj88EHj4AE8hZ-K5cGiHKGczmcHbUJyHKenTLuzvS-mvJkPNsATtGJt0KDv7nQAIIOGLPpxPqZMY_SznPBqxiF7n2eHkkUjUb4We2XBkDXiRYuBAJfY8c0ud9UxfKdp8eptHaHNvoPN9TTtHFmo3BIryIcK\">quantum computing breakthroughs 2024 2025</a>\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFz1U0lIm1rdP3ZDhn_q_jXjnEe4gYFgn7FN8slTxjMk9flUjGQiSdEO9LoWdKhag-2tiuc3X9eg-KF0uiCptDolKA1FwCNyQfqOl6MfeCnJtE6NOND9GOUiqo25Ed9poIQCG0O5z3J2F2YMN2dAe2uU3FN0rfz2twqKbQvg3Zg61hKzWfFRVJJ8pUGIP0zWIpfU60jkciSaEWnLETjkDbHtJI6Bmo=\">recent papers on quantum computing</a>\n    <a class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEFoPdGpckoQmSV8_mPq6PUK_6qey7zHvEmDhOVfz4k_IUx1cMKKdQyOZkJnO76IJFD-JDAnAsnTpHVnSaCFM791IjWjN0aUrJ6ETFMIYhasN2RVjwN_DmgC5etdyzJoGUylgbTTjaIKrQDZ7ggMvk1CmnPv9_EHxUYRAoT6xQ1Btcgoy1zCzDC4ccu5VHGMZyqYoOXSNxXUETNRv5nN-8PO3UINTImhGWq6XhKPPZFWsDIcPtF1AyE\">advancements in quantum computing research 2024 2025</a>\n  </div>\n</div>\n"},"web_search_queries":["recent papers on quantum computing","advancements in quantum computing research 2024 2025","quantum computing breakthroughs 2024 2025"]},"index":0}],"model_version":"gemini-2.5-flash-lite","response_id":"SAgXabD5L4P-juMP_fa24Qc","usage_metadata":{"candidates_token_count":390,"prompt_token_count":85,"prompt_tokens_details":[{"modality":"TEXT","token_count":85}],"tool_use_prompt_token_count":134,"tool_use_prompt_tokens_details":[{"modality":"TEXT","token_count":134}],"total_token_count":609},"automatic_function_calling_history":[]}
+-----------------------------------------------------------
+
+google_llm.py:133 INFO:Sending out request, model: gemini-2.5-flash-lite, backend: GoogleLLMVariant.GEMINI_API, stream: False
+google_llm.py:139 DEBUG:
+LLM Request:
+-----------------------------------------------------------
+System Instruction:
+Your task is to find research papers and count them. 
+
+    You MUST ALWAYS follow these steps:
+    1) Find research papers on the user provided topic using the 'google_search_agent'. 
+    2) Then, pass the papers to 'count_papers' tool to count the number of papers returned.
+    3) Return both the list of research papers and the total number of papers.
+    
+
+You are an agent. Your internal name is "research_paper_finder_agent".
+-----------------------------------------------------------
+Config:
+{'tools': [{}]}
+-----------------------------------------------------------
+Contents:
+{"parts":[{"text":"Find recent papers on quantum computing"}],"role":"user"}
+{"parts":[{"function_call":{"args":{"request":"recent papers on quantum computing"},"name":"google_search_agent"}}],"role":"model"}
+{"parts":[{"function_response":{"name":"google_search_agent","response":{"result":"A significant surge in research and development is propelling quantum computing toward practical applications, with 2024-2025 marking a pivotal period for the field. Key advancements are being made in areas such as quantum error correction, the development of more stable and high-fidelity qubits, and the exploration of novel hardware approaches.\n\nSeveral major technology companies, including Google, IBM, and Microsoft, have unveiled significant breakthroughs. Google's Willow quantum computing chip, for instance, has demonstrated remarkable progress in error correction and performance. Microsoft, in collaboration with Quantinuum, has also achieved substantial reductions in quantum error rates through techniques like \"qubit virtualization\".\n\nThe focus is shifting from simply increasing the number of qubits to developing \"logical qubits,\" which are more robust and protected from errors. This is crucial for building fault-tolerant quantum computers capable of tackling complex real-world problems.\n\nBeyond hardware, considerable research is underway in quantum software and algorithms. Recent work includes the development of algorithms like Google's \"Quantum Echoes,\" which has demonstrated verifiable quantum advantage by solving a molecular structure problem significantly faster than classical supercomputers. Theoretical advancements are also being made, such as Google Quantum AI's new algorithm for optimization problems that are intractable for classical computers.\n\nThe progress in quantum computing is not only theoretical but also commercial. The quantum technology market is experiencing substantial growth, with significant venture capital investment in startups. This expansion is driven by the potential for quantum computers to revolutionize fields such as medicine, materials science, drug discovery, and artificial intelligence. The United Nations has also designated 2025 as the International Year of Quantum Science and Technology, highlighting the growing global importance of this field."}}}],"role":"user"}
+-----------------------------------------------------------
+Functions:
+google_search_agent: {'request': {'type': <Type.STRING: 'STRING'>}} 
+count_papers: {'papers': {'type': <Type.STRING: 'STRING'>}} 
+-----------------------------------------------------------
+
+_trace.py:87 DEBUG:close.started
+_trace.py:87 DEBUG:close.complete
+_trace.py:87 DEBUG:connect_tcp.started host='generativelanguage.googleapis.com' port=443 local_address=None timeout=None socket_options=None
+_trace.py:87 DEBUG:connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000002ED5F3C2110>
+_trace.py:87 DEBUG:start_tls.started ssl_context=<ssl.SSLContext object at 0x000002ED5F663F50> server_hostname='generativelanguage.googleapis.com' timeout=None
+_trace.py:87 DEBUG:start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000002ED60ACE150>
+_trace.py:87 DEBUG:send_request_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_headers.complete
+_trace.py:87 DEBUG:send_request_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:send_request_body.complete
+_trace.py:87 DEBUG:receive_response_headers.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=UTF-8'), (b'Vary', b'Origin'), (b'Vary', b'X-Origin'), (b'Vary', b'Referer'), (b'Content-Encoding', b'gzip'), (b'Date', b'Fri, 14 Nov 2025 10:45:31 GMT'), (b'Server', b'scaffolding on HTTPServer2'), (b'X-XSS-Protection', b'0'), (b'X-Frame-Options', b'SAMEORIGIN'), (b'X-Content-Type-Options', b'nosniff'), (b'Server-Timing', b'gfet4t7; dur=1729'), (b'Alt-Svc', b'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'), (b'Transfer-Encoding', b'chunked')])
+_client.py:1740 INFO:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+_trace.py:87 DEBUG:receive_response_body.started request=<Request [b'POST']>
+_trace.py:87 DEBUG:receive_response_body.complete
+_trace.py:87 DEBUG:response_closed.started
+_trace.py:87 DEBUG:response_closed.complete
+google_llm.py:186 INFO:Response received from the model.
+google_llm.py:187 DEBUG:
+LLM Response:
+-----------------------------------------------------------
+Text:
+None
+-----------------------------------------------------------
+Function calls:
+
+-----------------------------------------------------------
+Raw response:
+{"sdk_http_response":{"headers":{"content-type":"application/json; charset=UTF-8","vary":"Origin, X-Origin, Referer","content-encoding":"gzip","date":"Fri, 14 Nov 2025 10:45:31 GMT","server":"scaffolding on HTTPServer2","x-xss-protection":"0","x-frame-options":"SAMEORIGIN","x-content-type-options":"nosniff","server-timing":"gfet4t7; dur=1729","alt-svc":"h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000","transfer-encoding":"chunked"}},"candidates":[{"finish_reason":"MALFORMED_FUNCTION_CALL","index":0}],"model_version":"gemini-2.5-flash-lite","response_id":"SggXacz0NZyOjuMP1tiYqAs","usage_metadata":{"prompt_token_count":624,"prompt_tokens_details":[{"modality":"TEXT","token_count":624}],"total_token_count":624}}
+-----------------------------------------------------------
+
